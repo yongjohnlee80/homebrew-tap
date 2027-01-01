@@ -12,10 +12,12 @@ class Autocode < Formula
   on_macos do
     on_arm do
       url "https://github.com/yongjohnlee80/autodoc/releases/download/autocode/v0.1.0/autocode-v0.1.0-darwin-arm64.tar.gz"
+      version "0.1.0"
       sha256 "22a4785abc510b22bfd76b744386771cd3304f003180678f7c30a00a8ebe2479"
     end
     on_intel do
       url "https://github.com/yongjohnlee80/autodoc/releases/download/autocode/v0.1.0/autocode-v0.1.0-darwin-amd64.tar.gz"
+      version "0.1.0"
       sha256 "539397e36733b00308f28a155171d4793f21acd91cde0f7146e90b43947f8ee9"
     end
   end

@@ -143,6 +143,14 @@ else
 '
 fi
 
+# Homebrew reads a version out of the address: out of "download/v0.1.0/", or else the archive's name, where it
+# takes the 64 of darwin-arm64 and darwin-amd64 for one. A tag with a prefix has no "download/v", so the
+# version is stated beside macOS's addresses. It is not for Linux: Homebrew reads it right there, and its
+# audit refuses one that is stated in vain.
+mac_version=""
+[ -z "$prefix" ] || mac_version="
+      version \"$version\""
+
 # What only some formulae have; each ends with its own empty line.
 depends=""
 [ -z "$needs" ] || depends="
@@ -169,11 +177,11 @@ class $class < Formula
 $depends
   on_macos do
     on_arm do
-      url "https://github.com/$REPO/releases/download/$full/$name-$tag-darwin-arm64.tar.gz"
+      url "https://github.com/$REPO/releases/download/$full/$name-$tag-darwin-arm64.tar.gz"$mac_version
       sha256 "$darwin_arm64"
     end
     on_intel do
-      url "https://github.com/$REPO/releases/download/$full/$name-$tag-darwin-amd64.tar.gz"
+      url "https://github.com/$REPO/releases/download/$full/$name-$tag-darwin-amd64.tar.gz"$mac_version
       sha256 "$darwin_amd64"
     end
   end
