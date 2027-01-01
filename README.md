@@ -7,13 +7,16 @@ Homebrew formulae for:
 - [autodoc](https://github.com/yongjohnlee80/autodoc), which indexes, searches and edits a tree of
   Markdown notes, from a TUI or an RPC API;
 - [autocode](https://github.com/yongjohnlee80/autodoc/tree/main/autocode), an editor for a project
-  folder that runs on autodoc, which is installed with it.
+  folder that runs on autodoc: install the two together.
 
 ```sh
 brew install yongjohnlee80/tap/autodb
 brew install yongjohnlee80/tap/autodoc
-brew install yongjohnlee80/tap/autocode
+brew install yongjohnlee80/tap/autodoc yongjohnlee80/tap/autocode
 ```
+
+autocode's line names autodoc too: Homebrew doesn't take what a formula depends on from a tap that you
+haven't trusted (`brew trust yongjohnlee80/tap`), only what you name in full.
 
 Works on macOS and Linux, on Apple silicon, Intel and ARM64. Each formula
 installs the release binaries and pins each one to the SHA-256 the release
