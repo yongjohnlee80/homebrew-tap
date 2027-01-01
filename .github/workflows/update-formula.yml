@@ -98,6 +98,10 @@ jobs:
             exit 0
           fi
           brew tap yongjohnlee80/tap "$GITHUB_WORKSPACE"
-          brew install "yongjohnlee80/tap/$FORMULA"
+          # Homebrew installs from a tap that it isn't told to trust only what is named in full: not what a
+          # formula depends on there
+          needs=""
+          if [ "$FORMULA" = autocode ]; then needs=yongjohnlee80/tap/autodoc; fi
+          brew install $needs "yongjohnlee80/tap/$FORMULA"
           brew test "yongjohnlee80/tap/$FORMULA"
           brew audit --strict --online "yongjohnlee80/tap/$FORMULA"
