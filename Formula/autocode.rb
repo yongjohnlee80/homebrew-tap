@@ -42,10 +42,10 @@ class Autocode < Formula
 
   def caveats
     <<~EOS
-      AutoCode runs on AutoDoc, which this formula installs as well. If you already
-      had AutoDoc from its own installer, you now have two: AutoCode runs the
-      first one on your PATH, and the other may still be serving in the background.
-      Keep one of them, or name the one to use in $AUTOCODE_AUTODOC.
+      AutoCode runs on AutoDoc, Homebrew's autodoc. If you also have AutoDoc from its
+      own installer, you have two: AutoCode runs the first one on your PATH, and the
+      other may still be serving in the background. Keep one of them, or name the one
+      to use in $AUTOCODE_AUTODOC.
     EOS
   end
 
